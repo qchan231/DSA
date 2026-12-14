@@ -50,17 +50,17 @@ int CountNode(TREE T)
 }
 
 
-void Duyet(TREE T, bool& first) 
+int Duyet(TREE T, bool& first) 
 {
-	if (T == NULL) return;
-	Duyet(T->pLeft, first);
-	if (CountNode(T->pLeft) - CountNode(T->pRight) == 1) 
-	{
+	if (T == NULL) return 0;
+	int l = Duyet(T->pLeft, first);
+	int r = Duyet(T->pRight, first);
+	if (l - r == 1) {
 		if (!first) cout << " ";
 		cout << T->key;
 		first = false;
 	}
-	Duyet(T->pRight, first);
+	return 1 + l + r;
 }
 
 void TongSoNodeTrai_LonHon_TongSoNodePhai_1dv(TREE T) 
